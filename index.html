@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦЕХ — Мужская парикмахерская | Могилёв</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">ЦЕХ <span>/ МГЛ</span></a>
+        <nav>
+            <a href="#services">Прайс</a>
+            <a href="#masters">Мастера</a>
+            <a href="#about">О месте</a>
+            <a href="#booking" class="btn-nav">Запись онлайн</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero">
+            <div class="hero-left">
+                <div class="meta-line">УЛ. ЛЕНИНСКАЯ, 24 • ЕЖЕДНЕВНО 10:00 — 21:00</div>
+                <h1>Мужские стрижки и бритьё без лишнего пафоса</h1>
+                <p>Подбираем форму под рост волос и геометрию лица, а не стрижём всех под одну гребёнку. Чёткий тайминг 45 минут, стерильный инструмент и нормальный кофе.</p>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn btn-primary">Выбрать время</a>
+                    <a href="#services" class="btn btn-outline">Открыть прайс</a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="spec-box">
+                    <div class="spec-header">
+                        <span>ПЕРВЫЙ ВИЗИТ</span>
+                        <span class="accent-tag">-20%</span>
+                    </div>
+                    <h3>Стрижка + оформление бороды</h3>
+                    <p>Комплекс с распариванием горячим полотенцем, коррекцией контуров опасной бритвой и укладкой.</p>
+                    <div class="spec-footer">
+                        <div class="price-block">
+                            <span class="current">45 BYN</span>
+                            <span class="old">55 BYN</span>
+                        </div>
+                        <button class="btn-link" onclick="quickSelectService('Комплекс: Стрижка + Борода (45 BYN)')">Записаться →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section id="services" class="section">
+            <div class="section-head">
+                <div>
+                    <span class="index-num">01 / УСЛУГИ</span>
+                    <h2>Прайс-лист</h2>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterServices('all', this)">Все</button>
+                    <button class="filter-btn" onclick="filterServices('hair', this)">Стрижки</button>
+                    <button class="filter-btn" onclick="filterServices('beard', this)">Борода</button>
+                    <button class="filter-btn" onclick="filterServices('combo', this)">Комплексы</button>
+                </div>
+            </div>
+
+            <div class="services-grid" id="servicesList"></div>
+        </section>
+
+        <!-- Мастера -->
+        <section id="masters" class="section">
+            <div class="section-head">
+                <div>
+                    <span class="index-num">02 / КОМАНДА</span>
+                    <h2>Мастера</h2>
+                </div>
+                <p class="head-note">Нажмите на мастера, чтобы подставить его в форму записи</p>
+            </div>
+
+            <div class="masters-grid">
+                <div class="master-card">
+                    <div class="master-top">
+                        <span class="exp">СТАЖ 6 ЛЕТ</span>
+                        <span class="rank">ТОП-МАСТЕР</span>
+                    </div>
+                    <h3>Алексей Ковалёв</h3>
+                    <p>Классика ножницами, удлинённые стрижки и сложное моделирование бороды.</p>
+                    <button class="btn btn-outline full" onclick="selectMaster('Алексей Ковалёв (Топ-мастер)')">Записаться к Алексею</button>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-top">
+                        <span class="exp">СТАЖ 4 ГОДА</span>
+                        <span class="rank">СТАРШИЙ МАСТЕР</span>
+                    </div>
+                    <h3>Дмитрий Морозов</h3>
+                    <p>Чистый фейд (Fade), кроп, текстурные стрижки и влажное бритьё.</p>
+                    <button class="btn btn-outline full" onclick="selectMaster('Дмитрий Морозов (Старший мастер)')">Записаться к Дмитрию</button>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-top">
+                        <span class="exp">СТАЖ 3 ГОДА</span>
+                        <span class="rank">МАСТЕР</span>
+                    </div>
+                    <h3>Максим Соколов</h3>
+                    <p>Спортивные и короткие стрижки, камуфляж седины, стрижка отец + сын.</p>
+                    <button class="btn btn-outline full" onclick="selectMaster('Максим Соколов (Мастер)')">Записаться к Максиму</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Принципы работы -->
+        <section id="about" class="section">
+            <div class="principles-grid">
+                <div class="principle-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c89d54" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <h4>Стерильность</h4>
+                    <p>Сухожар, дезрастворы и одноразовые лезвия. Крафт-пакет вскрывается строго при вас.</p>
+                </div>
+                <div class="principle-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c89d54" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <h4>Без опозданий</h4>
+                    <p>Ценим ваше время. Если записаны на 18:00 — ровно в 18:00 вы уже сидите в кресле.</p>
+                </div>
+                <div class="principle-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c89d54" stroke-width="1.8"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
+                    <h4>Честный подбор</h4>
+                    <p>Не навязываем дорогие банки для укладки, если вам нужна стрижка, которая лежит сама.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма записи -->
+        <section id="booking" class="section">
+            <div class="booking-box">
+                <div class="booking-left">
+                    <span class="index-num">03 / ЗАПИСЬ</span>
+                    <h2>Забронировать кресло</h2>
+                    <p>Оставьте контакты — администратор перезвонит или напишет в Telegram в течение 10 минут, чтобы согласовать точное окно.</p>
+                    
+                    <div class="info-rows">
+                        <div><span>Адрес:</span> г. Могилёв, ул. Ленинская, 24</div>
+                        <div><span>Телефон:</span> +375 (29) 123-45-67</div>
+                        <div><span>График:</span> 10:00 — 21:00, без выходных</div>
+                    </div>
+                </div>
+
+                <form id="barberForm" class="booking-form">
+                    <div class="field">
+                        <label>Имя</label>
+                        <input type="text" id="clientName" placeholder="Артём" required>
+                    </div>
+                    <div class="field">
+                        <label>Услуга</label>
+                        <input type="text" id="clientService" placeholder="Мужская стрижка (30 BYN)" required>
+                    </div>
+                    <div class="field">
+                        <label>Мастер и удобное время</label>
+                        <input type="text" id="clientMaster" placeholder="Любой мастер, сегодня после 18:00" required>
+                    </div>
+                    <div class="field">
+                        <label>Телефон или @telegram</label>
+                        <input type="text" id="clientPhone" placeholder="+375 (29) ..." required>
+                    </div>
+                    <button type="submit" class="btn btn-primary full" id="bookBtn">Подтвердить запись</button>
+                    <p id="bookStatus" class="status-msg"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>© 2026 ЦЕХ • Мужская парикмахерская, Могилёв</span>
+        <span>ИП Иванов А.А. • УНП 790000000</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
